@@ -26,7 +26,8 @@ a.btn{display:inline-block;margin-top:24px;padding:16px 22px;background:#FF4FA3;
 </main>
 <script>
 {
-  const RSVP_URL = "https://script.google.com/macros/s/AKfycbw5veGkXREpbNWPhXLu-mhejAKHYgEpfht-BgB6ni_Fq4mYPnaXj-pfUPxrI853w8rrBg/exec";
+  const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScYA0WiYybO-DK35bDzy0N5ZWlRwIchlQr9cFqBxAD86uNYtg/formResponse";
+  const FIELDS = { att: '1210518853', kids: '276657508', adults: '403245588', diet: '1950883674', parent: '1883720339', mobile: '1755870902', sid: '181052306' };
   const WA = "6592318951";
   const $ = (id) => document.getElementById(id);
   const p = new URLSearchParams(location.hash.slice(1));
@@ -47,7 +48,9 @@ a.btn{display:inline-block;margin-top:24px;padding:16px 22px;background:#FF4FA3;
   } else {
     const done = (() => { let d = false; return (id) => { if (!d) { d = true; show(id); } }; })();
     const t = setTimeout(() => done('bad'), 15000);
-    fetch(RSVP_URL + '?' + p.toString(), { mode: 'no-cors', credentials: 'omit', cache: 'no-store' })
+    const body = new URLSearchParams();
+    Object.keys(FIELDS).forEach((k) => body.append('entry.' + FIELDS[k], p.get(k) || ''));
+    fetch(FORM_URL, { method: 'POST', mode: 'no-cors', credentials: 'omit', body: body })
       .then(() => { clearTimeout(t); done('ok'); try { history.replaceState(null, '', location.pathname); } catch (e) {} })
       .catch(() => { clearTimeout(t); done('bad'); });
   }
